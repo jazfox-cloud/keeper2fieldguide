@@ -3,6 +3,15 @@ import type { FactRecord } from '../config/schema.ts';
 const verified = '2026-09-01';
 const version = 'Pre-release';
 
+// Keep the shared evidence unchanged; only Gameplay uses a released-build testing caveat.
+const combatFortifications: FactRecord = {
+  id: 'fact:combat-fortifications', label: 'Fortifications and undead-army combat',
+  value: 'Confirmed at a high level', required: true, sourceIds: ['developer-page', 'steam-store'],
+  evidenceClass: 'OFFICIAL', gameVersion: version, lastVerified: verified, publicAllowed: true,
+  editorialJudgment: false, consumers: ['home'],
+  boundary: 'Exact mechanics, recipes, and progression remain unverified before release.',
+};
+
 export const facts: FactRecord[] = [
   { id: 'fact:release-date', label: 'Release date', value: 'September 22, 2026 (released)', required: true, sourceIds: ['official-site', 'steam-store', 'steam-news'], evidenceClass: 'OFFICIAL', gameVersion: 'Released', lastVerified: '2026-10-09', publicAllowed: true, editorialJudgment: false, consumers: ['home', 'release-date', 'platforms'] },
   { id: 'fact:developer', label: 'Developer', value: 'Lazy Bear Games', required: true, sourceIds: ['developer-page', 'steam-store'], evidenceClass: 'OFFICIAL', gameVersion: version, lastVerified: verified, publicAllowed: true, editorialJudgment: false, consumers: ['home'] },
@@ -18,7 +27,13 @@ export const facts: FactRecord[] = [
   { id: 'fact:graveyard-management', label: 'Graveyard management', value: 'Confirmed', required: true, sourceIds: ['developer-page', 'steam-store'], evidenceClass: 'OFFICIAL', gameVersion: version, lastVerified: verified, publicAllowed: true, editorialJudgment: false, consumers: ['home', 'gameplay'] },
   { id: 'fact:zombie-automation', label: 'Zombie-powered production and automation', value: 'Confirmed', required: true, sourceIds: ['developer-page', 'steam-store', 'steam-news'], evidenceClass: 'OFFICIAL', gameVersion: version, lastVerified: verified, publicAllowed: true, editorialJudgment: false, consumers: ['home', 'gameplay'] },
   { id: 'fact:town-restoration', label: 'Town restoration', value: 'Confirmed', required: true, sourceIds: ['developer-page', 'steam-store', 'steam-news'], evidenceClass: 'OFFICIAL', gameVersion: version, lastVerified: verified, publicAllowed: true, editorialJudgment: false, consumers: ['home', 'gameplay'] },
-  { id: 'fact:combat-fortifications', label: 'Fortifications and undead-army combat', value: 'Confirmed at a high level', required: true, sourceIds: ['developer-page', 'steam-store'], evidenceClass: 'OFFICIAL', gameVersion: version, lastVerified: verified, publicAllowed: true, editorialJudgment: false, consumers: ['home', 'gameplay'], boundary: 'Exact mechanics, recipes, and progression remain unverified before release.' },
+  combatFortifications,
+  {
+    ...combatFortifications,
+    id: 'fact:combat-fortifications-gameplay',
+    consumers: ['gameplay'],
+    boundary: 'This guide has not tested the exact mechanics, recipes, or progression in a released build.',
+  },
   { id: 'fact:three-d', label: '3D presentation', value: 'Confirmed', required: true, sourceIds: ['steam-news', 'official-trailer'], evidenceClass: 'OFFICIAL', gameVersion: version, lastVerified: verified, publicAllowed: true, editorialJudgment: false, consumers: ['gameplay'] },
 ];
 

@@ -139,8 +139,8 @@ export const pageContent: Record<string, PageDefinition> = {
   gameplay: {
     heading: 'Confirmed Graveyard Keeper 2 Gameplay Features',
     answer: 'Official sources confirm graveyard management, zombie-powered production, Town restoration, and fortifications with undead-army combat.',
-    summary: 'The sequel expands the management loop into a 3D presentation. This page stays at the system level because exact recipes, progression routes, quest steps, and optimal strategies require the released build.',
-    factIds: ['fact:graveyard-management', 'fact:zombie-automation', 'fact:town-restoration', 'fact:combat-fortifications', 'fact:three-d', 'fact:player-mode'],
+    summary: 'The sequel expands the management loop into a 3D presentation. This page summarizes official descriptions checked on September 1, 2026; it is not a hands-on walkthrough. The pre-release evidence label refers to that source check, not the current release status. Exact recipes, progression routes, quest steps, and optimal strategies have not been verified for this guide.',
+    factIds: ['fact:graveyard-management', 'fact:zombie-automation', 'fact:town-restoration', 'fact:combat-fortifications-gameplay', 'fact:three-d', 'fact:player-mode'],
     mediaIds: ['media:automation'],
     table: {
       caption: 'Confirmed systems and present evidence boundaries',
@@ -155,13 +155,13 @@ export const pageContent: Record<string, PageDefinition> = {
     },
     sections: [
       { heading: 'Management and automation', paragraphs: ['Graveyard work remains a central system, while zombie workers support production and automation. Official descriptions establish those pillars but do not yet support a complete worker-placement or production-chain guide.'] },
-      { heading: 'The Town and its defenses', paragraphs: ['Official material describes restoring the Town, building fortifications, and using an undead army in combat. We keep those as confirmed high-level systems until the released build makes the rules reproducible.'] },
-      { heading: 'Why deep guides wait', paragraphs: ['A long page is not a complete guide if the underlying version, inputs, outputs, and failure cases cannot be checked. Recipes, quest walkthroughs, maps, NPC schedules, and best-build claims stay in research until release evidence passes.'] },
+      { heading: 'The Town and its defenses', paragraphs: ['Official material describes restoring the Town, building fortifications, and using an undead army in combat. These descriptions establish the features, but this guide has not tested their rules in a released build.'] },
+      { heading: 'What you can use this overview for', paragraphs: ['Use the table to see which activities the official descriptions include and which details this guide has not verified. For a play-with-friends decision, follow the multiplayer answer below; for hardware or store availability, follow the platform page. This overview does not provide recipes, quest solutions, maps, NPC schedules, or tested build recommendations.'] },
     ],
     faqs: [
       { question: 'Does Graveyard Keeper 2 have zombie workers?', answer: 'Yes. Official sources describe zombie-powered production and automation.' },
       { question: 'Is the sequel 3D?', answer: 'Official news and trailer material confirm a 3D presentation.' },
-      { question: 'Are complete recipes and walkthroughs available here?', answer: 'Not yet. They require versioned, reproducible evidence from the released build.' },
+      { question: 'Are complete recipes and walkthroughs available here?', answer: 'No. This page is a feature overview, not a recipe or walkthrough guide. Those details have not been tested for this site.' },
     ],
     sourceIds: ['official-media-kit', 'developer-page', 'steam-store', 'steam-news', 'official-trailer'],
     related: [{ label: 'Read the multiplayer answer', href: '/multiplayer/' }, { label: 'See confirmed platforms', href: '/platforms/' }, { label: 'Check release details', href: '/release-date/' }],
