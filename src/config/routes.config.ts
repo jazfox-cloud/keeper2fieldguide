@@ -37,7 +37,7 @@ export const routes: RouteConfig[] = [
     id: 'multiplayer',
     path: '/multiplayer/',
     title: 'Is Graveyard Keeper 2 Multiplayer or Co-Op? Current Official Status',
-    description: 'Current official storefronts describe Graveyard Keeper 2 as single-player or one-player. Review the official co-op and multiplayer evidence.',
+    description: 'Can two people play Graveyard Keeper 2? Compare the official player counts and see when Steam Families lets two people play separate saves, not co-op.',
     published: true,
     sitemap: true,
   },

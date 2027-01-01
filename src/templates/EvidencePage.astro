@@ -29,7 +29,7 @@ const visibleMedia = (content.mediaIds ?? []).map((id) => media.find((item) => i
       <h1>{content.heading}</h1>
       <p class="direct-answer">{content.answer}</p>
       <p class="answer-summary">{content.summary}</p>
-      <LastVerified date="2026-09-01" version="Pre-release" />
+      <LastVerified date={content.verified?.date ?? '2026-09-01'} version={content.verified?.version ?? 'Pre-release'} />
     </header>
     <FactTable facts={visibleFacts} sources={sources} caption="Verified answer record" />
     {visibleMedia.length > 0 && <section class="content-section evidence-visuals" aria-labelledby="official-visual-heading">

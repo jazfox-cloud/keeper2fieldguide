@@ -14,6 +14,7 @@ export interface PageTable {
 
 export interface PageDefinition {
   heading: string;
+  verified?: { date: string; version: string };
   answer: string;
   summary: string;
   factIds: string[];
@@ -111,29 +112,39 @@ export const pageContent: Record<string, PageDefinition> = {
   },
   multiplayer: {
     heading: 'Is Graveyard Keeper 2 Multiplayer?',
-    answer: 'Current official storefronts describe Graveyard Keeper 2 as single-player or one-player; no verified co-op mode is claimed.',
-    summary: 'That is the current official status, not a prediction about every future update. We will change this answer only when a developer, publisher, platform holder, or released build provides evidence.',
-    factIds: ['fact:player-mode'],
+    verified: { date: '2026-12-31', version: 'After release · storefront check' },
+    answer: 'No co-op mode is listed for Graveyard Keeper 2. If you want to tend the same graveyard together, the released game is listed for one player, not two.',
+    summary: 'Steam shows a September 22, 2026 release and lists Single-player, Steam Cloud and Family Sharing. Those labels answer three different questions: who can play in a session, how saves sync, and who can use a copy.',
+    factIds: ['fact:multiplayer-released'],
     table: {
-      caption: 'Official player-count evidence checked September 1, 2026',
-      headers: ['Official source', 'Displayed player information', 'What it supports'],
+      caption: 'Player-count labels by platform',
+      headers: ['Platform', 'Store label', 'What it tells you'],
       rows: [
-        { cells: ['Steam', 'Single-player feature', 'Single-player is supported'], sourceIds: ['steam-store'] },
-        { cells: ['PlayStation Store', '1 player', 'Local player count is one'], sourceIds: ['playstation-store'] },
-        { cells: ['Nintendo Switch', 'Single system (1)', 'Single-system player count is one'], sourceIds: ['switch-store'] },
-        { cells: ['Nintendo Switch 2', 'Single system (1)', 'Single-system player count is one'], sourceIds: ['switch-2-store'] },
+        { cells: ['Steam', 'Single-player', 'One player per session. Family Sharing is a separate feature.'], sourceIds: ['multiplayer-steam'] },
+        { cells: ['PlayStation 5', '1 player', 'The Swiss store lists one player, not a second couch player.'], sourceIds: ['multiplayer-ps5'] },
+        { cells: ['Xbox', 'Single player', 'The Xbox listing puts this under capabilities.'], sourceIds: ['multiplayer-xbox'] },
+        { cells: ['Nintendo Switch', 'Single system (1)', 'One player on the same console.'], sourceIds: ['multiplayer-switch'] },
+        { cells: ['Nintendo Switch 2', 'Single system (1)', 'The Switch 2 edition also lists one player on the console.'], sourceIds: ['multiplayer-switch2'] },
       ],
     },
     sections: [
-      { heading: 'Multiplayer and co-op are separate claims', paragraphs: ['A request from the community is not proof of a feature. We use the official feature and player-count fields to answer the current question and do not infer online co-op, local co-op, cross-play, or future plans from silence.'] },
-      { heading: 'How this answer changes', paragraphs: ['Any official feature-field change triggers a full recheck across storefronts. On release day, the released build and all player-count fields will be checked again before this page is updated.'] },
+      { heading: 'Can two people in a Steam Family play tonight?', paragraphs: [
+        'Suppose two people in the same Steam Family each want to start a graveyard on their own account. Look at how many copies of this game are available in the family library:',
+      ], bullets: [
+        'One eligible copy: take turns. While one person uses it, the other cannot start the same game with that copy. Each keeps their own progress.',
+        'Two available copies: both people can play at the same time, each in a separate single-player save. Neither player joins the other’s graveyard.',
+      ] },
+      { heading: 'What to check before inviting a friend', paragraphs: [
+        'For shared play, look for a co-op or multiplayer feature on the game’s store page. Family Sharing describes library access; Steam Cloud syncs saves. Neither is a multiplayer invitation.',
+        'For playing separately, check whether this title appears in your own Steam Family library. Its store badge does not establish that a particular account is eligible. These Steam rules do not establish sharing or cross-play between consoles.',
+      ] },
     ],
     faqs: [
-      { question: 'Does Graveyard Keeper 2 have co-op?', answer: 'No verified co-op mode is listed in the official sources checked for this page.' },
-      { question: 'Can I play with a friend?', answer: 'Current official storefronts describe a single-player or one-player game, so this guide does not claim friend play.' },
-      { question: 'Could multiplayer be added later?', answer: 'Future plans are not confirmed here. The page will change only when official evidence changes.' },
+      { question: 'Can we use two controllers on the same screen?', answer: 'The checked storefronts do not list couch co-op or split-screen. A second controller is not evidence of a second player slot.' },
+      { question: 'Does Steam Cloud give two people a shared world?', answer: 'No. It syncs saved data; it does not create a live session for a second player.' },
+      { question: 'Was multiplayer tested in the game?', answer: 'No. This guide compares official player-count and feature fields with Valve’s sharing rules. It is not a hands-on test or a prediction about future updates.' },
     ],
-    sourceIds: ['steam-store', 'playstation-store', 'switch-store', 'switch-2-store', 'xbox-store'],
+    sourceIds: ['multiplayer-steam', 'multiplayer-families', 'multiplayer-valve', 'multiplayer-ps5', 'multiplayer-xbox', 'multiplayer-switch', 'multiplayer-switch2'],
     related: [{ label: 'See every platform', href: '/platforms/' }, { label: 'Review confirmed gameplay', href: '/gameplay/' }, { label: 'Check release details', href: '/release-date/' }, { label: 'Return to the field guide', href: '/' }],
   },
   gameplay: {

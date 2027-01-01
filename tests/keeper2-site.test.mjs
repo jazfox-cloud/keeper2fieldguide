@@ -72,7 +72,7 @@ test('every approved official destination has eligible dated source metadata', a
   assert.ok(sources.length >= 9);
   assert.ok(sources.every((source) => source.evidenceClass === 'OFFICIAL'));
   assert.ok(sources.every((source) => source.publicAllowed));
-  assert.ok(sources.every((source) => source.lastVerified === (source.id === 'steam-news' ? '2026-10-09' : '2026-09-01')));
+  assert.ok(sources.every((source) => source.lastVerified === (source.id.startsWith('multiplayer-') ? '2026-12-31' : source.id === 'steam-news' ? '2026-10-09' : '2026-09-01')));
   for (const host of expectedHosts) {
     assert.ok(sources.some((source) => new URL(source.url).hostname === host), `missing source host: ${host}`);
   }
@@ -152,4 +152,17 @@ test('favicon head uses cache-safe explicit candidates', async () => {
   assert.match(head, /favicon-32\.png\?v=3/);
   assert.match(head, /favicon-16\.png\?v=3/);
   assert.match(head, /apple-touch-icon/);
+});
+
+test('multiplayer explains the released storefront fields without re-dating other routes', async () => {
+  const [{ pageContent }, { sources }] = await Promise.all([import('../src/data/page-content.ts'), import('../src/config/index.ts')]);
+  const page = pageContent.multiplayer;
+  assert.equal(page.verified.date, '2026-12-31');
+  assert.match(page.summary, /September 22, 2026/);
+  assert.equal(pageContent.gameplay.verified, undefined);
+  assert.ok(page.sourceIds.every(id => sources.find(s => s.id === id)?.lastVerified === page.verified.date));
+  assert.match(JSON.stringify(page.sections), /One eligible copy: take turns/);
+  assert.match(JSON.stringify(page.sections), /Two available copies:.*separate single-player save/);
+  assert.equal(page.table.rows.length, 5);
+  assert.deepEqual(page.factIds, ['fact:multiplayer-released']);
 });
